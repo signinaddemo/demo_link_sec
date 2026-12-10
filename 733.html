@@ -1,3 +1,4 @@
+
 <html lang="en">
 
 <head>
@@ -5,6 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>content-gallery h5 template</title>
+
   <style>
     * {
       margin: 0;
@@ -18,25 +20,41 @@
       width: 100%;
       padding: 5px;
       box-sizing: border-box;
+      display: block;
     }
-
   </style>
 </head>
+
 <body>
-<img src="./images/background0.png" style="width: 100vw;" />
-<img src="./images/background1.png" style="width: 100vw;" />
-<div id="ad-wrapper">
-  <div onclick="openUrl()">
-    <div>
-      <img class="swiper-slide-img" src="./images/733/video.mp4" alt="" >
+
+  <!-- 上方背景圖片：不需要修改 -->
+  <img src="./images/background0.png" style="width: 100vw;" />
+  <img src="./images/background1.png" style="width: 100vw;" />
+
+  <!-- 中間影片：已修改為 video 標籤 -->
+  <div id="ad-wrapper">
+    <div onclick="openUrl()">
+      <div>
+        <video class="swiper-slide-img"
+          autoplay
+          muted
+          loop
+          playsinline>
+          <source src="./images/733/video.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
   </div>
-</div>
-<img src="./images/background2.png" style="width: 100vw;" />
+
+  <!-- 下方背景圖片：不需要修改 -->
+  <img src="./images/background2.png" style="width: 100vw;" />
+
 </body>
+
 <script>
-  function openUrl(){
+  function openUrl() {
     window.open('https://reformcase.twtoto.com.tw/index.aspx');
   }
 </script>
+
 </html>
