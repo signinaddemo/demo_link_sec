@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>content-gallery h5 template</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: transparent;
+    }
+
+    /* 背景圖片 */
+    .background {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* 廣告容器 */
+    #ad-wrapper {
+      width: 100%;
+    }
+
+    /* 廣告影片 */
+    #video {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 5px;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- 上方背景 -->
+  <img
+    src="./images/background0.png"
+    class="background"
+    alt="">
+
+  <img
+    src="./images/background1.png"
+    class="background"
+    alt="">
+
+  <!-- 廣告區域 -->
+  <div id="ad-wrapper">
+
+    <video
+      id="video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      onclick="openUrl()">
+
+      <source
+        src="./images/742/video.mp4"
+        type="video/mp4">
+
+      Your browser does not support the video tag.
+
+    </video>
+
+  </div>
+
+  <!-- 下方背景 -->
+  <img
+    src="./images/background2.png"
+    class="background"
+    alt="">
+
+  <script>
+
+    const video = document.getElementById("video");
+
+    /* 預設靜音 */
+    video.muted = true;
+
+    /* 自動播放影片 */
+    video.play().catch((error) => {
+      console.warn("影片播放失敗：", error);
+    });
+
+    /* 點擊廣告導連 */
+    function openUrl() {
+      window.open(
+        "https://reformcase.twtoto.com.tw/index.aspx",
+        "_blank"
+      );
+    }
+
+  </script>
+
+</body>
+</html>
