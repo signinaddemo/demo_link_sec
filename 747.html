@@ -13,17 +13,19 @@
       }
 
       #ad-wrapper {
-        width: 360px;
-        height: 640px;
-        margin: auto;
-        position: relative;
-        overflow: hidden;
+       width: 100%;
+    max-width: 360px;
+    aspect-ratio: 4 / 5;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
       }
 
       #video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+      width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
       }
     </style>
 </head>
