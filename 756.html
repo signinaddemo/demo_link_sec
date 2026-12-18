@@ -1,0 +1,110 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>content-gallery h5 template</title>
+    <style>
+      * {
+        margin: 0;
+      }
+
+      #banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+      }
+
+      #video {
+        width: 100%;
+        display: block;
+      }
+
+      #close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 24px;
+        height: 24px;
+        z-index: 10;
+      }
+
+      #muteButton {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        width: 24px;
+        height: 24px;
+        z-index: 10;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <img src="./images/background0.png" style="width: 100vw" />
+    <img src="./images/background1.png" style="width: 100vw" />
+    <img src="./images/background2.png" style="width: 100vw" />
+
+    <div id="banner">
+      <video
+        loop
+        muted
+        playsinline
+        autoplay
+        id="video"
+        onclick="openUrl('https://www.pecos.com.tw/brands-%E7%B5%B1%E4%B8%80%E6%B0%B4%E6%9E%9C%E7%89%9B%E4%B9%B3.html')"
+      >
+        <source src="./images/756/1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- 音源開關 -->
+      <img
+        src="./images/mute.png"
+        alt="mute"
+        id="muteButton"
+        onclick="muteButtonOnClick(event)"
+      />
+
+      <!-- 關閉按鈕 -->
+      <img
+        src="./images/close.png"
+        alt="close"
+        id="close"
+        onclick="closeAd()"
+      />
+    </div>
+  </body>
+
+  <script>
+    const video = document.getElementById("video");
+    const muteButton = document.getElementById("muteButton");
+
+    // 音源開關
+    function muteButtonOnClick(event) {
+      event.stopPropagation();
+
+      video.muted = !video.muted;
+
+      muteButton.src = `./images/${
+        video.muted ? "mute" : "volume"
+      }.png`;
+
+      if (!video.muted) {
+        video.play();
+      }
+    }
+
+    // 點擊影片導連
+    function openUrl(url) {
+      window.open(https://www.pecos.com.tw/brands-%E7%B5%B1%E4%B8%80%E6%B0%B4%E6%9E%9C%E7%89%9B%E4%B9%B3.html);
+    }
+
+    // 關閉廣告
+    function closeAd() {
+      document.getElementById("banner").remove();
+    }
+  </script>
+</html>
