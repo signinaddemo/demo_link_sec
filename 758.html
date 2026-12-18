@@ -1,0 +1,93 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>content-gallery h5 template</title>
+
+    <style>
+      * {
+        margin: 0;
+      }
+
+      body {
+        background-color: transparent;
+      }
+
+      #videoContainer {
+        width: 100vw;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 999;
+      }
+
+      #video {
+        width: 100%;
+        display: block;
+      }
+
+      #muteButton {
+        position: absolute;
+        bottom: 16px;
+        right: 10px;
+        height: 24px;
+        width: 24px;
+        z-index: 10;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <img src="./images/background0.png" style="width: 100vw" />
+    <img src="./images/background1.png" style="width: 100vw" />
+    <img src="./images/background2.png" style="width: 100vw" />
+
+    <!-- 底部固定循環影片 -->
+    <div id="videoContainer">
+      <video
+        muted
+        playsinline
+        loop
+        autoplay
+        id="video"
+        onclick="openUrl('https://www.pecos.com.tw/brands-%E7%B5%B1%E4%B8%80%E6%B0%B4%E6%9E%9C%E7%89%9B%E4%B9%B3.html')"
+      >
+        <source src="./images/756/1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <!-- 音源開關 -->
+      <img
+        onclick="muteButtonOnClick(event)"
+        src="./images/mute.png"
+        id="muteButton"
+        alt="mute"
+      />
+    </div>
+  </body>
+
+  <script>
+    const video = document.getElementById("video");
+    const muteButton = document.getElementById("muteButton");
+
+    function muteButtonOnClick(event) {
+      event.stopPropagation();
+
+      video.muted = !video.muted;
+
+      muteButton.src = `./images/${
+        video.muted ? "mute" : "volume"
+      }.png`;
+
+      if (!video.muted) {
+        video.play();
+      }
+    }
+
+    function openUrl(url) {
+      window.open(url);
+    }
+  </script>
+</html>
