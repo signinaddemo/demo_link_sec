@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 
@@ -189,7 +188,7 @@
 
             </div>
 
-            <!-- 第二段影片 -->
+            <!-- 第二段影片：完整播放一次，停留最後一幕 -->
             <video
                 muted
                 playsinline
@@ -235,6 +234,15 @@
 
         const SCRATCH_PERCENT = 50;
         const BRUSH_SIZE = 20;
+
+        // 第一 Cut 進入可視範圍後，3 秒未互動即切換第二 Cut
+        const AUTO_SWITCH_TIME = 3000;
+        const AUTO_SWITCH_VISIBLE_RATIO = 0.5;
+
+        let autoSwitchTimer = null;
+        let hasInteracted = false;
+        let adObserver = null;
+        let isAdVisible = false;
 
         /*
           auto：自動判斷素材是完整廣告或九宮格裁切圖
@@ -527,6 +535,7 @@
 
             if (initialPixels === 0) {
                 ready = false;
+                updateAutoSwitchTimer();
                 canvasContainer.style.visibility = "hidden";
                 return;
             }
@@ -537,6 +546,8 @@
             canvasContainer.style.visibility = "visible";
 
             ready = true;
+
+            startAutoSwitch();
 
         }
 
@@ -768,6 +779,10 @@
 
             if (activePointer !== null) return;
 
+            // 首次互動後取消自動切換，讓消費者繼續刮除
+            hasInteracted = true;
+            stopAutoSwitch();
+
             event.preventDefault();
 
             mousedown = true;
@@ -920,6 +935,7 @@
 
             if (hasDone) return;
 
+            stopAutoSwitch();
             hasDone = true;
             ready = false;
             mousedown = false;
@@ -971,6 +987,95 @@
         /* ====================================
            手機及電腦互動事件
            ==================================== */
+
+        // 第一 Cut：只在廣告至少 50% 可視、頁籤可見時倒數
+        function updateAutoSwitchTimer() {
+
+            const canCount =
+                ready &&
+                !hasDone &&
+                !hasInteracted &&
+                isAdVisible &&
+                !document.hidden;
+
+            if (!canCount) {
+                clearTimeout(autoSwitchTimer);
+                autoSwitchTimer = null;
+                return;
+            }
+
+            if (autoSwitchTimer !== null) return;
+
+            autoSwitchTimer = setTimeout(() => {
+
+                autoSwitchTimer = null;
+
+                if (
+                    ready &&
+                    !hasDone &&
+                    !hasInteracted &&
+                    isAdVisible &&
+                    !document.hidden
+                ) {
+                    finishScratch();
+                }
+
+            }, AUTO_SWITCH_TIME);
+
+        }
+
+        function startAutoSwitch() {
+
+            if (hasDone || hasInteracted) return;
+
+            if (adObserver) {
+                updateAutoSwitchTimer();
+                return;
+            }
+
+            adObserver = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+                    if (entry.target !== ad) return;
+
+                    isAdVisible =
+                        entry.isIntersecting &&
+                        entry.intersectionRatio >= AUTO_SWITCH_VISIBLE_RATIO;
+
+                    updateAutoSwitchTimer();
+                });
+
+            }, {
+                threshold: [0, AUTO_SWITCH_VISIBLE_RATIO]
+            });
+
+            adObserver.observe(ad);
+
+            document.addEventListener(
+                "visibilitychange",
+                updateAutoSwitchTimer
+            );
+
+        }
+
+        function stopAutoSwitch() {
+
+            clearTimeout(autoSwitchTimer);
+            autoSwitchTimer = null;
+
+            if (adObserver) {
+                adObserver.disconnect();
+                adObserver = null;
+            }
+
+            document.removeEventListener(
+                "visibilitychange",
+                updateAutoSwitchTimer
+            );
+
+            isAdVisible = false;
+
+        }
 
         function start() {
 
